@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>বাজারদর</title>
+<style>
+body{font-family:system-ui,sans-serif;margin:0;background:#f4f6f4;color:#1b2b1b}
+header{background:#1f7a3a;color:#fff;padding:14px 16px;display:flex;justify-content:space-between;align-items:center}
+h1{font-size:1.15rem;margin:0}
+button{border:0;border-radius:8px;padding:6px 12px;font-size:.95rem}
+main{padding:12px;max-width:640px;margin:auto}
+h2{font-size:1.05rem;margin:16px 4px 8px}
+.row{display:flex;justify-content:space-between;gap:8px;background:#fff;border-radius:10px;padding:12px;margin-bottom:8px}
+.p{font-weight:700;white-space:nowrap}
+.note{font-size:.85rem;color:#556;margin:8px 4px}
+</style>
+</head>
+<body>
+<header><h1 id="t"></h1><button id="lg"></button></header>
+<main>
+<div class="note" id="meta"></div>
+<h2 id="h1"></h2><div id="chicken"></div>
+<h2 id="h2"></h2><div id="fish"></div>
+<div class="note" id="src"></div>
+</main>
+<script>
+const T={
+bn:{t:"মুরগি ও মাছের বাজারদর",c:"মুরগি",f:"মাছ",ck:"সর্বশেষ যাচাই",rd:"তথ্যের তারিখ",no:"এই উৎসে এখনো পাওয়া যায়নি",s:"উৎস: কৃষি বিপণন অধিদপ্তর (ঢাকা মহানগরীর খুচরা দর)। দর সাধারণত দিনে একবার বদলায়; এলাকাভেদে ভিন্ন হতে পারে।",b:"English",e:"তথ্য আনা যায়নি"},
+en:{t:"Chicken & Fish Prices (BD)",c:"Chicken",f:"Fish",ck:"Last checked",rd:"Data date",no:"Not available from this source yet",s:"Source: Department of Agricultural Marketing (Dhaka retail). Prices usually change once a day and vary by area.",b:"বাংলা",e:"Could not load data"}};
+let lang="bn",D=null,F=false;
+try{lang=localStorage.getItem("lang")||"bn"}catch(e){}
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+function list(a){
+  const f=n=>n.toLocaleString(lang==="bn"?"bn-BD":"en-US");
+  return a.length?a.map(i=>'<div class="row"><span>'+esc(i.name)+'</span><span class="p">৳ '+(i.low===i.high?f(i.low):f(i.low)+" – "+f(i.high))+'</span></div>').join(""):'<div class="note">'+T[lang].no+'</div>';
+}
+function draw(){
+  const t=T[lang];
+  document.documentElement.lang=lang;
+  $("t").textContent=t.t;$("lg").textContent=t.b;
+  $("h1").textContent=t.c;$("h2").textContent=t.f;$("src").textContent=t.s;
+  if(!D){$("meta").textContent=F?t.e:"…";return}
+  $("meta").textContent=t.ck+": "+D.checked_at+(D.report_date?" | "+t.rd+": "+D.report_date:"");
+  $("chicken").innerHTML=list(D.chicken);
+  $("fish").innerHTML=list(D.fish);
+}
+$("lg").onclick=()=>{lang=lang==="bn"?"en":"bn";try{localStorage.setItem("lang",lang)}catch(e){}draw()};
+fetch("prices.json?t="+Date.now()).then(r=>r.json()).then(d=>{D=d;draw()}).catch(()=>{F=true;draw()});
+draw();
+</script>
+</body>
+</html>
