@@ -1,0 +1,15 @@
+name: DAM test
+on: workflow_dispatch
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Fetch
+        run: |
+          for u in "https://market.dam.gov.bd/market_daily_price_report" "http://www.dam.gov.bd/market_daily_price_report/csv" "https://market.dam.gov.bd/retail_price_commodity_report/print"; do
+            echo "=== $u"
+            curl -sL -m 60 -A "Mozilla/5.0" -o out.txt -w "HTTP %{http_code} size %{size_download}\n" "$u"
+            head -c 500 out.txt; echo
+            echo "--- fish/chicken lines:"
+            grep -iE "hen|broiler|fish|ilish|rui|মুরগ|মাছ|ইলিশ|রুই" out.txt | head -n 8 | cut -c1-200
+          done
