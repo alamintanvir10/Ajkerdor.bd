@@ -1,6 +1,6 @@
 {
- "checked_at": "2026-12-23 21:50",
- "report_date": null,
+ "checked_at": "2026-12-23 22:50",
+ "report_date": "23 December, 2026",
  "chicken": [
   {
    "name": "খামারের মুরগী",
@@ -33,7 +33,5 @@
   "রসুন - দেশী",
   "সয়াবিন তেল"
  ],
- "errors": [
-  "https://market.dam.gov.bd/retail_price_commodity_report/print: <urlopen error _ssl.c:1063: The handshake operation timed out>"
- ]
+ "errors": []
 }
